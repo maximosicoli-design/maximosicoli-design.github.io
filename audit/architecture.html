@@ -1,0 +1,20 @@
+<!DOCTYPE html><html><head><meta charset="utf-8"><title>Architecture</title>
+<style>body{font-family:system-ui,sans-serif;margin:24px;width:1150px;color:#111}h1{font-size:22px}.g{display:grid;grid-template-columns:340px 60px 340px 60px 300px;align-items:center;row-gap:24px}.b{border:2px solid #333;border-radius:12px;padding:12px 14px;font-size:15px;line-height:1.45}.b b{font-size:17px;display:block;margin-bottom:4px}.a{text-align:center;font-size:28px}.s{font-size:12px;color:#004;display:block}p{font-size:15px}</style></head><body>
+<h1>Weapon Ball Autopost - architecture (private internal tool; one channel: the owner's own)</h1>
+<div class="g">
+<div class="b" style="background:#e6f0ff"><b>GitHub Actions (private repo)</b>Scheduled job, 6 times a day:<br>1. plays a fight of the Roblox game<br>2. renders a 30 s vertical video<br>3. posts it to Instagram<br>4. uploads the same video to YouTube</div>
+<div class="a">&rarr;<span class="s">upload</span></div>
+<div class="b" style="background:#ffecec"><b>YouTube Data API v3</b>videos.insert: upload own Short<br>videos.list: view and like counts<br>channels.list (mine): connection test</div>
+<div class="a">&rarr;<span class="s">store</span></div>
+<div class="b" style="background:#eaffea"><b>Private repo data</b>data/youtube.json: statistics of the owner's own videos only (no viewer or third-party data); used to decide which videos to make next</div>
+<div class="b" style="background:#f0f0f0"><b>Encrypted storage</b>OAuth client: GitHub encrypted secrets<br>Refresh token: encrypted file (key derived from a secret)<br>Never logged or shared</div>
+<div class="a">&larr;<span class="s">token</span></div>
+<div class="b" style="background:#fff8dc"><b>Google OAuth 2.0</b>One-time consent by the channel owner. Scopes: youtube.upload, youtube.readonly, yt-analytics.readonly</div>
+<div class="a">&larr;<span class="s">consent once</span></div>
+<div class="b" style="background:#fff8dc"><b>Owner (the only user)</b>Weapon Ball channel<br>UCkmZqUk_eUpdudyNf0z2Evg</div>
+<div></div><div></div>
+<div class="b" style="background:#ffecec"><b>YouTube Analytics API</b>reports.query, ids=channel==MINE: views, engagedViews, watch time, likes, shares, subscribersGained</div>
+<div></div><div></div>
+</div>
+<p>No user interface, no other users, no data from other channels or viewers. Expected use: about 6 uploads and 50 read calls a day.<br>Privacy policy: https://maximosicoli-design.github.io/privacy.html - Home: https://maximosicoli-design.github.io/</p>
+</body></html>
