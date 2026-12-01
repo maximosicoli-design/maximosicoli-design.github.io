@@ -1,0 +1,12 @@
+<!DOCTYPE html><html><head><meta charset="utf-8"><title>User flow</title>
+<style>body{font-family:system-ui,sans-serif;margin:24px;width:1150px;color:#111}h1{font-size:22px}.r{display:flex;align-items:center;gap:8px}.b{border:2px solid #333;border-radius:12px;padding:12px;width:190px;height:150px;background:#e9f1ff;font-size:14px;line-height:1.45}.b b{display:block;font-size:16px;margin-bottom:6px}.a{font-size:26px}p{font-size:15px}</style></head><body>
+<h1>Weapon Ball Autopost - user flow (the owner is the only user)</h1>
+<div class="r">
+<div class="b"><b>1. Consent (once)</b>The owner signs in with Google and grants upload and read access to his own channel.</div><div class="a">&rarr;</div>
+<div class="b"><b>2. Scheduled run</b>GitHub Actions makes a Weapon Ball fight video and posts it on Instagram.</div><div class="a">&rarr;</div>
+<div class="b"><b>3. Upload</b>videos.insert to the owner's channel; not made for kids; category Gaming.</div><div class="a">&rarr;</div>
+<div class="b"><b>4. Read stats</b>videos.list and YouTube Analytics for the owner's own recent videos.</div><div class="a">&rarr;</div>
+<div class="b"><b>5. Decide</b>The owner sees which videos keep viewers; the next videos follow the winners.</div>
+</div>
+<p>Revoking: the owner can remove access at any time at myaccount.google.com/permissions; the stored statistics are then deleted.<br>Data: only the owner's own videos and channel analytics. Nothing is shared, sold or shown to anyone else.</p>
+</body></html>
